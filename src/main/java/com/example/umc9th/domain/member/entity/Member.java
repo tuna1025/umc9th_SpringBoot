@@ -1,5 +1,6 @@
 package com.example.umc9th.domain.member.entity;
 
+import com.example.umc9th.global.enums.Role;
 import com.example.umc9th.domain.member.enums.Gender;
 import com.example.umc9th.global.entity.BaseEntity;
 import jakarta.persistence.*;
@@ -19,6 +20,15 @@ public class Member extends BaseEntity{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
     @Column(name = "name", length = 20, nullable = false)
     private String name;
 
@@ -28,14 +38,12 @@ public class Member extends BaseEntity{
     @Column(name = "detail_address", nullable = false)
     private String detailAddress;
 
-    @Column(name = "email", nullable = false)
-    private String email;
-
     @Column(name = "phone_number")
     private String phoneNumber;
 
+    @Builder.Default
     @Column(name = "point", nullable = false)
-    private Integer point;
+    private Integer point = 0;
 
     @Column(name = "address", nullable = false)
     private String address;
@@ -44,6 +52,6 @@ public class Member extends BaseEntity{
     @Column(name = "gender")
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private Gender gender = Gender.NONE;
+    private Gender gender = Gender.None;
 
 }
