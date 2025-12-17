@@ -52,6 +52,6 @@ public class Member extends BaseEntity{
     @Column(name = "gender")
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private Gender gender = Gender.NONE;
+    private Gender gender = Gender.None;
 
 }

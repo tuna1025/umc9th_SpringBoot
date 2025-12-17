@@ -34,4 +34,12 @@ public class MemberConverter {
                 .gender(dto.gender())
                 .build();
     }
+
+    public static MemberResDTO.LoginDTO toLoginDTO(Member member, String accessToken) {
+        return new MemberResDTO.LoginDTO(
+                member.getId(),
+                member.getCreatedAt(),
+                accessToken
+        );
+    }
 }

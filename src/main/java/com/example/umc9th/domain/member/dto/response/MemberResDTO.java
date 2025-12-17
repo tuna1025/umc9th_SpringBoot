@@ -10,4 +10,10 @@ public class MemberResDTO {
             Long memberId,
             LocalDateTime createAt
     ){}
+
+    @Builder
+    public record LoginDTO(
+            Long memberId,
+            LocalDateTime createdAt, String accessToken
+    ){}
 }
